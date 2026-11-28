@@ -21,6 +21,7 @@ import {
   type SyncBasis,
 } from '../domein/samenvoegen';
 import {
+  FOUT_NIEUWERE_VERSIE,
   bestandNaarTekst,
   gedeeldDeel,
   heeftEigenGegevens,
@@ -244,7 +245,7 @@ export function SyncProvider({ children, gepauzeerd = false }: { children: React
       if (alleenBestand() && !geladenRef.current) {
         if (!tekst.trim()) throw new SyncFout('Het gekoppelde kalenderbestand is leeg. Kies een ander bestand of begin een nieuwe kalender.');
         const gelezen = leesKalenderJson(tekst);
-        if (!gelezen.ok) throw new SyncFout('Het gekoppelde bestand is geen leesbaar kalenderbestand. Er is niets overschreven.');
+        if (!gelezen.ok) throw new SyncFout(gelezen.fout === FOUT_NIEUWERE_VERSIE ? `${FOUT_NIEUWERE_VERSIE} Er is niets overschreven.` : 'Het gekoppelde bestand is geen leesbaar kalenderbestand. Er is niets overschreven.');
         const g = gedeeldDeel(gelezen.state);
         storeRef.current.neemGedeeldOver(g);
         zetGeladen();
@@ -266,7 +267,7 @@ export function SyncProvider({ children, gepauzeerd = false }: { children: React
         schrijven = true;
       } else {
         const gelezen = leesKalenderJson(tekst);
-        if (!gelezen.ok) throw new SyncFout('Het gekoppelde bestand is geen leesbaar kalenderbestand. Er is niets overschreven.');
+        if (!gelezen.ok) throw new SyncFout(gelezen.fout === FOUT_NIEUWERE_VERSIE ? `${FOUT_NIEUWERE_VERSIE} Er is niets overschreven.` : 'Het gekoppelde bestand is geen leesbaar kalenderbestand. Er is niets overschreven.');
         r = samenvoegen(lokaal, gelezen.state, meta.basis ?? undefined);
         resultaat = r.resultaat;
         schrijven = r.externGewijzigd;
@@ -384,7 +385,7 @@ export function SyncProvider({ children, gepauzeerd = false }: { children: React
       } else {
         const gelezen = leesKalenderJson(tekst);
         if (!gelezen.ok) {
-          toastRef.current('Dit bestand is geen kalenderbestand', 'danger', 3500);
+          toastRef.current(gelezen.fout === FOUT_NIEUWERE_VERSIE ? gelezen.fout : 'Dit bestand is geen kalenderbestand', 'danger', 5000);
           return false;
         }
         const c = await combineer(h.name, gelezen.state, kies);

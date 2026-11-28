@@ -1,7 +1,7 @@
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { viteSingleFile } from 'vite-plugin-singlefile';
-import { renameSync, existsSync } from 'node:fs';
+import { renameSync, existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 /**
@@ -46,8 +46,15 @@ function cspEnBestandsnaam(): Plugin {
   };
 }
 
+const APP_VERSIE = (JSON.parse(readFileSync(resolve(__dirname, 'package.json'), 'utf8')) as { version: string }).version;
+
 export default defineConfig({
   base: './',
+  // Versienummer en bouwdatum in de voettekst, zodat je ziet welke versie je gebruikt.
+  define: {
+    __APP_VERSIE__: JSON.stringify(APP_VERSIE),
+    __APP_DATUM__: JSON.stringify(new Date().toISOString().slice(0, 10)),
+  },
   plugins: [react(), viteSingleFile({ removeViteModuleLoader: true }), cspEnBestandsnaam()],
   build: {
     target: 'es2020',

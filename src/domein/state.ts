@@ -243,6 +243,14 @@ export function migreer(ruw: unknown): State | null {
 export const FOUT_GEEN_JSON = 'Dit is geen geldig JSON-bestand';
 export const FOUT_GEEN_KALENDER = 'Dit bestand is geen (leesbare) kwaliteitskalender-back-up';
 
+export const FOUT_NIEUWERE_VERSIE =
+  'Deze gegevens zijn bewaard met een nieuwere versie van de Kwaliteitskalender. Open ze met de nieuwste versie.';
+
+/** Kalendergegevens met een hoger formaatnummer dan deze versie kent (bewaard door een nieuwere kalender). */
+export function isNieuwereVersie(ruw: unknown): boolean {
+  return isObject(ruw) && isObject(ruw.organisatie) && typeof ruw.versie === 'number' && ruw.versie > STATE_VERSIE;
+}
+
 export type LeesResultaat = { ok: true; state: State; isBestand: boolean } | { ok: false; fout: string };
 
 /** Leest een back-up of kalenderbestand (tekst). Foutteksten zoals het origineel. */
@@ -253,6 +261,7 @@ export function leesKalenderJson(tekst: string): LeesResultaat {
   } catch {
     return { ok: false, fout: FOUT_GEEN_JSON };
   }
+  if (isNieuwereVersie(ruw)) return { ok: false, fout: FOUT_NIEUWERE_VERSIE };
   const state = migreer(ruw);
   if (!state) return { ok: false, fout: FOUT_GEEN_KALENDER };
   return { ok: true, state, isBestand: isObject(ruw) && ruw.formaat === BESTAND_FORMAAT };

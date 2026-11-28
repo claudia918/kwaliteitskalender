@@ -3,7 +3,7 @@
  * tel-links; de app verstuurt zelf niets. De website staat als tekst (geen externe links).
  */
 import type { ReactNode } from 'react';
-import { CircleHelp, Globe, Mail, Phone, ShieldCheck, type LucideIcon } from 'lucide-react';
+import { CircleHelp, Globe, Mail, ShieldCheck, type LucideIcon } from 'lucide-react';
 import { ButtonLink, Card, IconTile, InfoBalk, LvLogo, PageHeader } from '../componenten';
 import { CONTACT, PRIVACY_REGEL } from '../domein';
 
@@ -42,11 +42,6 @@ export default function Contact() {
                 {CONTACT.email}
               </a>
             </Gegeven>
-            <Gegeven icon={Phone} label="Telefoon">
-              <a href={CONTACT.tel} className="tnum kk-link">
-                {CONTACT.telefoon}
-              </a>
-            </Gegeven>
             <Gegeven icon={Globe} label="Website">
               <span className="select-all">{CONTACT.website}</span>
               <span className="block text-xs font-normal text-ink-muted">Typ het adres zelf in je browser.</span>
@@ -62,7 +57,7 @@ export default function Contact() {
             </div>
             <p className="mt-3 text-sm text-ink-body">
               De Kwaliteitskalender heeft geen formulier en geen internetverbinding. Klik je op het e-mailadres, dan opent je
-              eigen mailprogramma; je bericht gaat dus via je eigen mail of telefoon, niet via de kalender.
+              eigen mailprogramma; je bericht gaat dus via je eigen mail, niet via de kalender.
             </p>
             <InfoBalk tone="warning" className="mt-4">
               Stuur geen kalenderbestand of back-up mee. {PRIVACY_REGEL}

@@ -16,6 +16,8 @@ import Wizard from '../schermen/Wizard';
 import { StoreProvider, useStore } from '../store';
 import { SyncProvider, useSync } from '../sync/SyncProvider';
 import { BestandOpenen } from './BestandOpenen';
+import { OpslagOnleesbaarScherm } from './OpslagOnleesbaar';
+import { onleesbareOpslag } from '../store/opslag';
 import { ConflictDialoog } from './ConflictDialoog';
 import { Foutgrens } from './Foutgrens';
 import GegevensDelen from './GegevensDelen';
@@ -63,6 +65,7 @@ function Poort() {
   const { oefenen } = useRondleiding();
   const sync = useSync();
   const [zonderBestand, setZonderBestand] = useState(false);
+  const [onleesbaar, setOnleesbaar] = useState(onleesbareOpslag);
   // Tijdens een rondleiding: dezelfde schermen, maar op de oefenkalender.
   if (oefenen)
     return (
@@ -70,6 +73,8 @@ function Poort() {
         <AppRoutes />
       </OefenOmgeving>
     );
+  // Gegevens van een nieuwere versie (of beschadigd): niets overschrijven, eerst laten kiezen.
+  if (onleesbaar && !state.setupVoltooid) return <OpslagOnleesbaarScherm opslag={onleesbaar} onOpnieuw={() => setOnleesbaar(null)} />;
   // Alleen in het kalenderbestand: de browser is leeg, dus eerst het bestand openen.
   if (!state.setupVoltooid && sync.alleenInBestand && !zonderBestand) return <BestandOpenen onNieuw={() => setZonderBestand(true)} />;
   if (!state.setupVoltooid) return <Opstart />;

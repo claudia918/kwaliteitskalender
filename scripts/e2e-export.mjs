@@ -225,7 +225,7 @@ function mediaBox(pad) {
   await naar('/contact');
   ok('contact: geen formulier', (await page.locator('main form, main textarea, main input').count()) === 0);
   const hrefs = await page.$$eval('main a[href]', (as) => as.map((a) => a.getAttribute('href')));
-  ok('contact: mailto en tel', hrefs.some((h) => h.startsWith('mailto:')) && hrefs.some((h) => h.startsWith('tel:')), hrefs.join(' '));
+  ok('contact: mailto, geen telefoonnummer', hrefs.some((h) => h.startsWith('mailto:')) && !hrefs.some((h) => h.startsWith('tel:')), hrefs.join(' '));
   ok('contact: geen externe links', hrefs.every((h) => /^(mailto:|tel:|#)/.test(h)));
 
   /* ---------------- Excel (schoolniveau en cluster) ---------------- */

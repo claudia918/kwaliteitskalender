@@ -5,6 +5,7 @@ import {
   FOUT_GEEN_KALENDER,
   demoState,
   fnv1a,
+  FOUT_NIEUWERE_VERSIE,
   leesKalenderJson,
   legeState,
   migreer,
@@ -106,6 +107,9 @@ describe('migratie', () => {
   });
   it('foutmeldingen zoals het origineel', () => {
     expect(leesKalenderJson('{kapot')).toEqual({ ok: false, fout: FOUT_GEEN_JSON });
+    // gegevens van een nieuwere versie: herkend en geweigerd, niet stilzwijgend als leeg behandeld
+    const nieuwer = JSON.stringify({ versie: 99, organisatie: { scholen: [] } });
+    expect(leesKalenderJson(nieuwer)).toEqual({ ok: false, fout: FOUT_NIEUWERE_VERSIE });
     expect(leesKalenderJson('{"a":1}')).toEqual({ ok: false, fout: FOUT_GEEN_KALENDER });
   });
   it('kalenderbestand bevat geen lokale velden', () => {

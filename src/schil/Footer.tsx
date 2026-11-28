@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
-import { Globe, Mail, Phone } from 'lucide-react';
+import { Globe, Mail } from 'lucide-react';
 import { LvLogo } from '../componenten';
+import { formatDatumKort } from '../domein/hulp';
 import { CONTACT, FOOTER_TEKST } from '../domein/inhoud';
 
 /** Voettekst met logo, contactgegevens en hulplinks. De website staat er als tekst (geen netwerk). */
@@ -29,10 +30,6 @@ export function Footer() {
               <Mail className="h-4 w-4 text-ink-subtle" aria-hidden />
               {CONTACT.email}
             </a>
-            <a className="flex items-center gap-2 hover:text-ink-strong" href={CONTACT.tel}>
-              <Phone className="h-4 w-4 text-ink-subtle" aria-hidden />
-              {CONTACT.telefoon}
-            </a>
             <span className="flex items-center gap-2">
               <Globe className="h-4 w-4 text-ink-subtle" aria-hidden />
               {CONTACT.website}
@@ -48,6 +45,9 @@ export function Footer() {
             <Link to="/gegevens" className="text-ink-body hover:text-ink-strong">
               Gegevens &amp; delen
             </Link>
+            <span className="tnum mt-1 text-xs text-ink-muted" data-versie>
+              Versie {__APP_VERSIE__} · {formatDatumKort(__APP_DATUM__)}
+            </span>
           </nav>
         </div>
       </div>

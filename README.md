@@ -24,6 +24,19 @@ Download het daar (knop **Download raw file**).
 Werkt in Microsoft Edge, Google Chrome, Firefox en Safari. Samenwerken met een automatisch
 gesynchroniseerd bestand kan alleen in **Edge en Chrome**.
 
+### Een nieuwe versie gebruiken
+
+Je gegevens zitten niet in `kwaliteitskalender.html`. Ze staan in je browser en, als je dat gebruikt, in
+je kalenderbestand. Overstappen gaat zo:
+
+1. Maak voor de zekerheid een back-up via **Dossier en export**.
+2. Download de nieuwe `kwaliteitskalender.html` en open die in dezelfde browser op dezelfde computer.
+3. Je kalender staat er meteen weer. Gooi het oude bestand weg, zodat je het niet per ongeluk opent.
+
+Onderaan elk scherm staat het versienummer. Opent iemand toch een oudere versie nadat een nieuwere de
+gegevens heeft bijgewerkt, dan meldt de kalender dat en verandert hij niets. Werk je samen in één
+kalenderbestand, stap dan allemaal rond dezelfde tijd over.
+
 Tip: open het bestand steeds vanaf dezelfde plek en in dezelfde browser; de gegevens worden per browser
 bewaard.
 
@@ -92,4 +105,4 @@ zie `CLAUDE.md` en `docs/ARCHITECTUUR.md`.
 
 ## Contact
 
-Project Leren Verbeteren, contact@projectlerenverbeteren.nl, 088 20 51 636.
+Project Leren Verbeteren, contact@projectlerenverbeteren.nl.

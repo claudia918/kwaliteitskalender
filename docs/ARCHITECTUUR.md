@@ -429,3 +429,13 @@ Instelling per browser (`src/store/opslagmodus.ts`, sleutel `kwaliteitskalender:
 - **Schil:** `BestandOpenen` is het openingsscherm zolang het bestand nog niet is ingelezen (de browser vraagt na herladen soms opnieuw toestemming, en dat kan alleen na een klik). `BestandWaarschuwing` toont een balk als er geen bestand gekoppeld is: dan wordt er niets bewaard. Bij niet-opgeslagen wijzigingen vraagt de browser om bevestiging voor het sluiten (`beforeunload`).
 - **Wat de browser dan nog onthoudt:** de instelling zelf, de weergavekeuze (`ui:v1`, met een school-id), voorkeuren, de voortgang van de rondleiding, het tijdstip van het laatste bezoek, de bestandsnaam en (in IndexedDB) de koppeling met het bestand. Geen kalenderinhoud.
 - **Test:** `scripts/e2e-alleen-bestand.mjs`.
+
+### Bijwerken naar een nieuwe versie
+
+De gegevens staan los van het programma (localStorage en het kalenderbestand), dus een nieuw `kwaliteitskalender.html` vindt ze vanzelf. Regels voor wie het formaat wijzigt:
+
+- **Nieuwe velden toevoegen zonder `STATE_VERSIE` te verhogen.** `migreer` laat onbekende velden staan, dus een oudere kalender gooit ze niet weg. Collega's kunnen dan door elkaar oude en nieuwe versies gebruiken.
+- **`STATE_VERSIE` alleen verhogen bij een wijziging die oudere versies niet aankunnen.** Voeg dan een migratiestap toe in `migreer`. Een oudere kalender herkent het hogere nummer (`isNieuwereVersie`), toont `OpslagOnleesbaarScherm` of de melding `FOUT_NIEUWERE_VERSIE` bij een kalenderbestand, en overschrijft niets (`bewaarState` schrijft niet zolang `onleesbareOpslag()` gezet is).
+- **Sleutels in localStorage niet hernoemen** zonder de oude sleutel te blijven lezen (zie `OUDE_STATE_SLEUTEL`).
+- **Versienummer:** `version` in `package.json` komt met de bouwdatum in de voettekst (`__APP_VERSIE__`, `__APP_DATUM__` via `vite.config.ts`). Verhoog het bij elke uitgave.
+- **Test:** `scripts/e2e-update.mjs`.

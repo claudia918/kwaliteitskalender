@@ -57,7 +57,7 @@ export default function Faq() {
             <EmptyState
               icon={SearchX}
               title="Geen antwoord gevonden"
-              body="Probeer een ander woord, of stel je vraag per mail of telefoon."
+              body="Probeer een ander woord, of stel je vraag per mail."
               action={
                 <ButtonLink to="/contact" size="sm" variant="secondary" icon={Mail}>
                   Naar contact

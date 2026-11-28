@@ -13,8 +13,6 @@ export const CONTACT = {
   organisatie: 'Project Leren Verbeteren',
   email: 'contact@projectlerenverbeteren.nl',
   mailto: 'mailto:contact@projectlerenverbeteren.nl',
-  telefoon: '088 20 51 636',
-  tel: 'tel:+31882051636',
   website: 'projectlerenverbeteren.nl',
   websiteUrl: 'https://www.projectlerenverbeteren.nl',
 } as const;
@@ -83,7 +81,7 @@ export const HELPTEKSTEN: Record<string, { titel: string; tekst: string }> = {
   },
   '/contact': {
     titel: 'Contact',
-    tekst: 'De contactgegevens van Project Leren Verbeteren. Mail of bel ons met je vraag of suggestie.',
+    tekst: 'De contactgegevens van Project Leren Verbeteren. Mail ons met je vraag of suggestie.',
   },
 };
 
@@ -146,6 +144,10 @@ export const FAQ: FaqCategorie[] = [
       {
         v: 'Waar staan mijn gegevens?',
         a: 'Op je eigen computer: in deze browser, en als je een kalenderbestand koppelt ook in dat bestand (bijvoorbeeld in een SharePoint- of OneDrive-map van je organisatie). De Kwaliteitskalender stuurt niets over internet en er is geen server of account. Project Leren Verbeteren kan je gegevens niet inzien.',
+      },
+      {
+        v: 'Hoe stap ik over op een nieuwe versie van de kalender?',
+        a: 'Download het nieuwe bestand kwaliteitskalender.html en open het in dezelfde browser op dezelfde computer. Je gegevens zitten niet in dat bestand, maar in je browser en eventueel in je kalenderbestand, dus ze staan er meteen weer. Het oude bestand kun je daarna weggooien. Onderaan elk scherm staat welke versie je gebruikt. Maak voor de zekerheid eerst een back-up via Dossier en export. Werk je samen in een kalenderbestand, stap dan allemaal rond dezelfde tijd over.',
       },
       {
         v: 'Kan de kalender alleen in onze eigen omgeving staan, en niet in de browser?',
