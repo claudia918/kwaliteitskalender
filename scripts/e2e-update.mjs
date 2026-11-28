@@ -112,6 +112,48 @@ try {
   await p.waitForTimeout(800);
   ok('beschadigde gegevens: melding en niets overschreven', (await p.evaluate((k) => localStorage.getItem(k), STATE)) === '{"kapot":');
   await p.close();
+
+  /* ---- 4. Nieuwe versies: adres van de downloadpagina, aanmelden en de herinnering na een half jaar ---- */
+  p = await nieuwePagina();
+  await p.goto(URL);
+  await p.evaluate((k) => localStorage.removeItem(k), STATE);
+  await p.close();
+  const ADRES = 'www.projectlerenverbeteren.nl/toolkit/format-kwaliteitskalender/';
+  const opDatum = async (dagenLater) => {
+    const q = await nieuwePagina();
+    await q.clock.install({ time: new Date(Date.now() + dagenLater * 86400000) });
+    await q.goto(URL);
+    if (await q.isVisible('text=Verken eerst de demo')) await q.click('text=Verken eerst de demo');
+    await q.waitForSelector('nav[aria-label="Hoofdmenu"]');
+    return q;
+  };
+  p = await opDatum(0);
+  ok('nieuwe versie: geen herinnering bij een verse versie', !(await p.isVisible('[data-versie-herinnering]')));
+  await p.evaluate(() => (location.hash = '#/contact'));
+  await p.waitForSelector('[data-rondleiding="nieuwe-versie"]');
+  const kaart = await p.textContent('[data-rondleiding="nieuwe-versie"]');
+  ok('contact: kaart Nieuwe versies met versienummer en adres van de downloadpagina', kaart.includes('Je gebruikt versie') && kaart.includes(ADRES));
+  const href = await p.getAttribute('[data-aanmelden]', 'href');
+  ok('contact: Houd me op de hoogte opent een mail aan het contactadres', (href ?? '').startsWith('mailto:contact@projectlerenverbeteren.nl?subject=') && decodeURIComponent(href).includes('nieuwe versie'), href ?? '');
+  const links = await p.$$eval('a[href]', (as) => as.map((a) => a.getAttribute('href')).filter((h) => /^https?:/.test(h)));
+  ok('contact: geen links naar buiten (het adres staat als tekst)', links.length === 0, links.join(' '));
+  await p.screenshot({ path: UIT + '/02-contact-nieuwe-versies.png', fullPage: true });
+  await p.close();
+
+  p = await opDatum(215);
+  await p.waitForSelector('[data-versie-herinnering]');
+  const balk = await p.textContent('[data-versie-herinnering]');
+  ok('na zeven maanden: herinnering met ouderdom en adres', /Deze versie is van \w+ \d{4} \(7 maanden oud\)/.test(balk) && balk.includes(ADRES), balk.slice(0, 160));
+  await p.screenshot({ path: UIT + '/03-herinnering.png' });
+  await p.click('[data-versie-herinnering] button:has-text("Later")');
+  ok('Later: herinnering weg', !(await p.isVisible('[data-versie-herinnering]')));
+  await p.close();
+  p = await opDatum(230);
+  ok('twee weken na Later: nog steeds weg', !(await p.isVisible('[data-versie-herinnering]')));
+  await p.close();
+  p = await opDatum(215 + 95);
+  ok('ruim drie maanden na Later: herinnering komt terug', await p.isVisible('[data-versie-herinnering]'));
+  await p.close();
 } catch (e) {
   ok('script liep door', false, String(e).slice(0, 300));
 }

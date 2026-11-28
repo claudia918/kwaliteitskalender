@@ -30,8 +30,15 @@ Je gegevens zitten niet in `kwaliteitskalender.html`. Ze staan in je browser en,
 je kalenderbestand. Overstappen gaat zo:
 
 1. Maak voor de zekerheid een back-up via **Dossier en export**.
-2. Download de nieuwe `kwaliteitskalender.html` en open die in dezelfde browser op dezelfde computer.
+2. Download de nieuwe `kwaliteitskalender.html` van
+   www.projectlerenverbeteren.nl/toolkit/format-kwaliteitskalender/ en open die in dezelfde browser op
+   dezelfde computer.
 3. Je kalender staat er meteen weer. Gooi het oude bestand weg, zodat je het niet per ongeluk opent.
+
+De kalender heeft geen internetverbinding en kan dus niet zelf melden dat er een nieuwe versie is. Is
+je versie een half jaar oud, dan herinnert hij je eraan om op de downloadpagina te kijken. Op **Contact**
+kun je je met **Houd me op de hoogte** aanmelden voor een bericht bij een nieuwe versie; dat opent je
+eigen mailprogramma.
 
 Onderaan elk scherm staat het versienummer. Opent iemand toch een oudere versie nadat een nieuwere de
 gegevens heeft bijgewerkt, dan meldt de kalender dat en verandert hij niets. Werk je samen in één

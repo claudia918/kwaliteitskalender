@@ -7,6 +7,7 @@ import { Foutgrens } from './Foutgrens';
 import { Lade, Sidebar } from './Sidebar';
 import { Topbar } from './Topbar';
 import { BestandWaarschuwing } from './BestandWaarschuwing';
+import { VersieHerinnering } from './NieuweVersie';
 import { ZoekProvider } from './Zoekvenster';
 import { OefenBand, RondleidingAanbod, RondleidingKeuze } from './rondleiding/Aanbod';
 import { AfsluitingVenster } from './rondleiding/Afsluiting';
@@ -30,6 +31,7 @@ export function Layout() {
       <OefenBand />
       <Topbar onMenu={() => setLade(true)} />
       <BestandWaarschuwing />
+      <VersieHerinnering />
       <Lade open={lade} onSluit={sluit} />
       <div className="flex flex-1">
         <Sidebar />

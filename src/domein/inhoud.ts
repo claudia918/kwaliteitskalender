@@ -15,7 +15,17 @@ export const CONTACT = {
   mailto: 'mailto:contact@projectlerenverbeteren.nl',
   website: 'projectlerenverbeteren.nl',
   websiteUrl: 'https://www.projectlerenverbeteren.nl',
+  /** Waar de nieuwste versie van de kalender staat. Als tekst getoond (de kalender opent geen websites). */
+  downloadPagina: 'www.projectlerenverbeteren.nl/toolkit/format-kwaliteitskalender/',
 } as const;
+
+/**
+ * Aanmelden voor een bericht bij een nieuwe versie: opent het eigen mailprogramma van de gebruiker
+ * met een kant-en-klare mail. De kalender verstuurt zelf niets.
+ */
+export const UPDATE_AANMELDEN_MAILTO =
+  `${CONTACT.mailto}?subject=${encodeURIComponent('Aanmelden voor updates van de Kwaliteitskalender VO')}` +
+  `&body=${encodeURIComponent('Ik ontvang graag een bericht als er een nieuwe versie van de Kwaliteitskalender VO is.')}`;
 
 export const FOOTER_TEKST = 'De Kwaliteitskalender VO is een initiatief van Project Leren Verbeteren.';
 
@@ -147,7 +157,7 @@ export const FAQ: FaqCategorie[] = [
       },
       {
         v: 'Hoe stap ik over op een nieuwe versie van de kalender?',
-        a: 'Download het nieuwe bestand kwaliteitskalender.html en open het in dezelfde browser op dezelfde computer. Je gegevens zitten niet in dat bestand, maar in je browser en eventueel in je kalenderbestand, dus ze staan er meteen weer. Het oude bestand kun je daarna weggooien. Onderaan elk scherm staat welke versie je gebruikt. Maak voor de zekerheid eerst een back-up via Dossier en export. Werk je samen in een kalenderbestand, stap dan allemaal rond dezelfde tijd over.',
+        a: 'Download het nieuwe bestand kwaliteitskalender.html van www.projectlerenverbeteren.nl/toolkit/format-kwaliteitskalender/ en open het in dezelfde browser op dezelfde computer. Je gegevens zitten niet in dat bestand, maar in je browser en eventueel in je kalenderbestand, dus ze staan er meteen weer. Het oude bestand kun je daarna weggooien. Onderaan elk scherm staat welke versie je gebruikt. Maak voor de zekerheid eerst een back-up via Dossier en export. Werk je samen in een kalenderbestand, stap dan allemaal rond dezelfde tijd over. De kalender kan niet zelf melden dat er een nieuwe versie is; via Contact meld je je aan voor een bericht.',
       },
       {
         v: 'Kan de kalender alleen in onze eigen omgeving staan, en niet in de browser?',

@@ -45,9 +45,9 @@ export function Footer() {
             <Link to="/gegevens" className="text-ink-body hover:text-ink-strong">
               Gegevens &amp; delen
             </Link>
-            <span className="tnum mt-1 text-xs text-ink-muted" data-versie>
+            <Link to="/contact" className="tnum mt-1 text-xs text-ink-muted hover:text-ink-strong" data-versie title="Kijk of er een nieuwere versie is">
               Versie {__APP_VERSIE__} · {formatDatumKort(__APP_DATUM__)}
-            </span>
+            </Link>
           </nav>
         </div>
       </div>

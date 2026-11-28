@@ -30,7 +30,7 @@ export function OpslagOnleesbaarScherm({ opslag, onOpnieuw }: { opslag: Onleesba
         </h1>
         <p className="mt-3 text-base text-ink-body">
           {opslag.nieuwer
-            ? 'Dit bestand is een oudere versie van de Kwaliteitskalender. Je gegevens zijn bewaard met een nieuwere versie en staan er nog. Open de nieuwste versie van de Kwaliteitskalender om verder te werken.'
+            ? 'Dit bestand is een oudere versie van de Kwaliteitskalender. Je gegevens zijn bewaard met een nieuwere versie en staan er nog. Open de nieuwste versie van de Kwaliteitskalender om verder te werken. Die staat op www.projectlerenverbeteren.nl/toolkit/format-kwaliteitskalender/.'
             : 'Er staan kalendergegevens in deze browser, maar ze zijn beschadigd of van een onbekende soort. Ze staan er nog en zijn niet overschreven.'}
         </p>
         <InfoBalk tone="warning" icon={TriangleAlert} className="mt-5">

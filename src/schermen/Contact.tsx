@@ -6,6 +6,7 @@ import type { ReactNode } from 'react';
 import { CircleHelp, Globe, Mail, ShieldCheck, type LucideIcon } from 'lucide-react';
 import { ButtonLink, Card, IconTile, InfoBalk, LvLogo, PageHeader } from '../componenten';
 import { CONTACT, PRIVACY_REGEL } from '../domein';
+import { NieuweVersieKaart } from '../schil/NieuweVersie';
 
 function Gegeven({ icon, label, children }: { icon: LucideIcon; label: string; children: ReactNode }) {
   return (
@@ -50,6 +51,7 @@ export default function Contact() {
         </Card>
 
         <div className="space-y-4">
+          <NieuweVersieKaart />
           <Card padding="lg">
             <div className="flex items-center gap-3">
               <IconTile icon={ShieldCheck} tone="brand" size="sm" />
