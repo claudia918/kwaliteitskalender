@@ -113,7 +113,7 @@ try {
   ok('beschadigde gegevens: melding en niets overschreven', (await p.evaluate((k) => localStorage.getItem(k), STATE)) === '{"kapot":');
   await p.close();
 
-  /* ---- 4. Nieuwe versies: adres van de downloadpagina, aanmelden en de herinnering na een half jaar ---- */
+  /* ---- 4. Nieuwe versies: adres van de downloadpagina en aanmelden; geen herinnering uit de kalender zelf ---- */
   p = await nieuwePagina();
   await p.goto(URL);
   await p.evaluate((k) => localStorage.removeItem(k), STATE);
@@ -128,7 +128,6 @@ try {
     return q;
   };
   p = await opDatum(0);
-  ok('nieuwe versie: geen herinnering bij een verse versie', !(await p.isVisible('[data-versie-herinnering]')));
   await p.evaluate(() => (location.hash = '#/contact'));
   await p.waitForSelector('[data-rondleiding="nieuwe-versie"]');
   const kaart = await p.textContent('[data-rondleiding="nieuwe-versie"]');
@@ -140,19 +139,9 @@ try {
   await p.screenshot({ path: UIT + '/02-contact-nieuwe-versies.png', fullPage: true });
   await p.close();
 
-  p = await opDatum(215);
-  await p.waitForSelector('[data-versie-herinnering]');
-  const balk = await p.textContent('[data-versie-herinnering]');
-  ok('na zeven maanden: herinnering met ouderdom en adres', /Deze versie is van \w+ \d{4} \(7 maanden oud\)/.test(balk) && balk.includes(ADRES), balk.slice(0, 160));
-  await p.screenshot({ path: UIT + '/03-herinnering.png' });
-  await p.click('[data-versie-herinnering] button:has-text("Later")');
-  ok('Later: herinnering weg', !(await p.isVisible('[data-versie-herinnering]')));
-  await p.close();
-  p = await opDatum(230);
-  ok('twee weken na Later: nog steeds weg', !(await p.isVisible('[data-versie-herinnering]')));
-  await p.close();
-  p = await opDatum(215 + 95);
-  ok('ruim drie maanden na Later: herinnering komt terug', await p.isVisible('[data-versie-herinnering]'));
+  // Geen herinnering uit de kalender zelf, ook niet als de versie oud is: updates melden we zelf.
+  p = await opDatum(400);
+  ok('ook na ruim een jaar: geen herinneringsbalk', !(await p.isVisible('[data-versie-herinnering]')) && !(await p.textContent('body')).includes('maanden oud'));
   await p.close();
 } catch (e) {
   ok('script liep door', false, String(e).slice(0, 300));
