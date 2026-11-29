@@ -391,8 +391,7 @@ export default function GegevensDelen() {
 
           <Card title="Back-up">
             <p className="text-sm text-ink-body">
-              Maak af en toe een back-up, zeker als je geen gedeeld bestand gebruikt. Een back-up uit de vorige online versie kun
-              je ook importeren.
+              Maak af en toe een back-up, zeker als je geen gedeeld bestand gebruikt.
             </p>
             <ButtonLink to="/export" size="sm" icon={Download} className="mt-4">
               Naar Dossier en export

@@ -362,8 +362,8 @@ export default function Export() {
                 </p>
                 <p className="mt-2 text-sm text-ink-muted">
                   Met <strong className="font-semibold text-ink-strong">Back-up importeren</strong> zet je een back-up
-                  terug. Dat vervangt alles wat nu in de kalender staat. Back-ups uit de vorige online versie van de
-                  Kwaliteitskalender kun je ook importeren.
+                  terug. Dat vervangt alles wat nu in de kalender staat. Back-ups uit een eerdere versie van de
+                  Kwaliteitskalender worden automatisch omgezet.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   <Button variant="secondary" icon={Download} onClick={downloadBackup}>

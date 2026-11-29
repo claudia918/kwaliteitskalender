@@ -4,7 +4,7 @@ De Kwaliteitskalender VO helpt besturen en scholen in het voortgezet onderwijs h
 het schooljaar te plannen. Activiteiten zijn gekoppeld aan de standaarden van het inspectiekader en aan
 de seizoensgesprekken (Herfst, Winter, Lente, Zomer), op drie niveaus: bestuur, cluster en school.
 
-Het is een initiatief van Project Leren Verbeteren.
+Het is een initiatief van Project Leren verbeteren.
 
 ## Wat is het?
 
@@ -91,8 +91,8 @@ bestand** en **Samenvoegen met bestand**.
 - **Vermeld geen leerling- of persoonsgegevens.** Gebruik bij eigenaar liever een rol dan een naam, en
   verwijs bij bewijs naar een document in je eigen beveiligde omgeving.
 - Wie het kalenderbestand kan openen, kan de kalender lezen en wijzigen. Regel dat met de rechten op de map.
-- Project Leren Verbeteren kan je gegevens niet inzien.
-- Maak af en toe een back-up via **Export**. Back-ups uit de vorige online versie kun je importeren.
+- Project Leren verbeteren kan je gegevens niet inzien.
+- Maak af en toe een back-up via **Export**. Back-ups uit een eerdere versie worden bij het importeren automatisch omgezet.
 
 ## Voor beheerders: bouwen
 
@@ -112,4 +112,4 @@ zie `CLAUDE.md` en `docs/ARCHITECTUUR.md`.
 
 ## Contact
 
-Project Leren Verbeteren, contact@projectlerenverbeteren.nl.
+Project Leren verbeteren, contact@projectlerenverbeteren.nl.

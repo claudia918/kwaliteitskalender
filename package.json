@@ -1,7 +1,7 @@
 {
   "name": "kwaliteitskalender-vo",
   "private": true,
-  "version": "5.1.0",
+  "version": "1.0.0",
   "type": "module",
   "description": "Kwaliteitskalender VO: lokale app in één HTML-bestand, zonder server of netwerk.",
   "scripts": {

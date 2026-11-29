@@ -141,7 +141,7 @@ export const MENU: MenuGroep[] = [
         to: '/contact',
         label: 'Contact',
         icon: Mail,
-        beschrijving: 'Mail Project Leren Verbeteren met je vraag.',
+        beschrijving: 'Mail Project Leren verbeteren met je vraag.',
         zoekwoorden: 'mail vraag suggestie',
       },
     ],

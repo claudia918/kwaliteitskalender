@@ -10,7 +10,7 @@ import { SEED } from './seed';
 /* ------------------------------------------------------------------ */
 
 export const CONTACT = {
-  organisatie: 'Project Leren Verbeteren',
+  organisatie: 'Project Leren verbeteren',
   email: 'contact@projectlerenverbeteren.nl',
   mailto: 'mailto:contact@projectlerenverbeteren.nl',
   website: 'projectlerenverbeteren.nl',
@@ -27,7 +27,7 @@ export const UPDATE_AANMELDEN_MAILTO =
   `${CONTACT.mailto}?subject=${encodeURIComponent('Aanmelden voor updates van de Kwaliteitskalender VO')}` +
   `&body=${encodeURIComponent('Ik ontvang graag een bericht als er een nieuwe versie van de Kwaliteitskalender VO is.')}`;
 
-export const FOOTER_TEKST = 'De Kwaliteitskalender VO is een initiatief van Project Leren Verbeteren.';
+export const FOOTER_TEKST = 'De Kwaliteitskalender VO is een initiatief van Project Leren verbeteren.';
 
 /** Vaste privacyregel; staat bij elk vrij tekstveld. */
 export const PRIVACY_REGEL = 'Vermeld geen leerling- of andere persoonsgegevens.';
@@ -91,7 +91,7 @@ export const HELPTEKSTEN: Record<string, { titel: string; tekst: string }> = {
   },
   '/contact': {
     titel: 'Contact',
-    tekst: 'De contactgegevens van Project Leren Verbeteren. Mail ons met je vraag of suggestie.',
+    tekst: 'De contactgegevens van Project Leren verbeteren. Mail ons met je vraag of suggestie.',
   },
 };
 
@@ -153,7 +153,7 @@ export const FAQ: FaqCategorie[] = [
     vragen: [
       {
         v: 'Waar staan mijn gegevens?',
-        a: 'Op je eigen computer: in deze browser, en als je een kalenderbestand koppelt ook in dat bestand (bijvoorbeeld in een SharePoint- of OneDrive-map van je organisatie). De Kwaliteitskalender stuurt niets over internet en er is geen server of account. Project Leren Verbeteren kan je gegevens niet inzien.',
+        a: 'Op je eigen computer: in deze browser, en als je een kalenderbestand koppelt ook in dat bestand (bijvoorbeeld in een SharePoint- of OneDrive-map van je organisatie). De Kwaliteitskalender stuurt niets over internet en er is geen server of account. Project Leren verbeteren kan je gegevens niet inzien.',
       },
       {
         v: 'Hoe stap ik over op een nieuwe versie van de kalender?',
